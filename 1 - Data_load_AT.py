@@ -49,13 +49,15 @@ config = {
    #    }
    #},
 
+
     #    "SCI": {
-    #     "table": "SCI",
+    #     "table": "SCI2",
     #     "mapping": {
     #         "Cd Service Confirmation Num": "ServiceConfirmationHeader",
     #         "Cd Service Confirmation Item": "ServiceConfirmationItem",
     #         "Cd Item Type": "ItemTypeCode",
-    #         "Cd Product Id": "ProductCode",
+    #         "Cd Product Id": "ItemCode",
+    #         "Ds Prod Desc Sh": "ItemDescription",
     #         "Cd Status Item": "StatusCode",
     #         "Position creaed at (timestamp)": "CreationTimestamp",
     #         "Dt Start Work Date and Time": "StartWork",
@@ -63,7 +65,6 @@ config = {
     #         "Qt Act Duration": "ActualDuration"
     #     }
     # },
-
 	
     #"EQ": {
     #    "table": "EQUIPMENT",
@@ -98,14 +99,15 @@ config = {
     #    }
     #},
 
-    # "Skills": {
-    #        "table": "SKILLS",
-    #        "mapping": {
-    #           "resourceId": "ResourceId",
-    #            "parentResourceId": "TeamCode",
-    #            "workSkill": "SkillCode"
-    #        }
-    #    }
+     "Skills": {
+            "table": "SKILLS",
+            "mapping": {
+               "resourceId": "ResourceId",
+                "parentResourceId": "TeamCode",
+                "workSkill": "SkillCode",
+                "startDate": "startDate"
+            }
+        }
 }
 import os
 
@@ -120,10 +122,19 @@ for sheet_name, cfg in config.items():
 
     csv_file = os.path.join(base_path, f"{sheet_name}.csv")
 
-    df = pd.read_csv(
-        csv_file,
-        usecols=list(cfg["mapping"].keys())
-    )
+    encodings = ["utf-8", "cp1252", "latin1"]
+
+    for enc in encodings:
+        try:
+            df = pd.read_csv(
+                csv_file,
+                usecols=list(cfg["mapping"].keys()),
+                encoding=enc
+            )
+            print(f"{sheet_name}: encoding {enc}")
+            break
+        except UnicodeDecodeError:
+            pass
 
     # Specific trasformation. Remove ZP from Cd Exc Service Employee in SCH sheet
     if sheet_name == "SCH":
@@ -214,6 +225,15 @@ for sheet_name, cfg in config.items():
             (df["MaterialCode"] != "")
             & (df["MaterialCode"] != "nan")
         ]
+
+    elif sheet_name == "Skills":   
+        df["ResourceId"] = "0" + df["ResourceId"].astype(str)
+        df["startDate"] = pd.to_datetime(
+        df["startDate"],
+        dayfirst=True,
+        errors="coerce"
+    )
+        
     if "ServiceConfirmationHeader" in df.columns:
         df["ServiceConfirmationHeader"] = df["ServiceConfirmationHeader"].astype(str)
     if "ServiceConfirmationItem" in df.columns:
@@ -224,7 +244,6 @@ for sheet_name, cfg in config.items():
     df = df.dropna(how="all")
 
     # load on SQL
-    
     print(f"Loading table {cfg['table']}")
     print(df.shape)
 
