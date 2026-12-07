@@ -34,7 +34,7 @@ CREATE TABLE SCH
 --        REFERENCES PROD(MaterialCode)
 );
 
-CREATE TABLE SCI-2
+CREATE TABLE SCI2
 (
     ServiceConfirmationHeader VARCHAR(50) NOT NULL,
     ServiceConfirmationItem   VARCHAR(50) NOT NULL,
@@ -57,6 +57,20 @@ CREATE TABLE SCI-2
 --        REFERENCES SCH(ServiceConfirmationHeader)
 );
 
+CREATE TABLE SCI_E0006Codes
+(
+    ServiceConfirmationHeaderE0006Codes VARCHAR(50) NOT NULL,
+    ServiceConfirmationItemE0006Codes VARCHAR(50) NOT NULL,
+    ReasonCode VARCHAR(10),
+    ReasonCodeDescription VARCHAR(100),
+
+    CONSTRAINT PK_SCI_E0006Codes
+    PRIMARY KEY
+    (
+        ServiceConfirmationHeaderE0006Codes,
+        ServiceConfirmationItemE0006Codes
+    )
+);
 
 CREATE TABLE EQUIPMENT
 (

@@ -27,88 +27,125 @@ with engine.connect() as conn:
 
 config = {
 
-   #"SCH": {
-   #    "table": "SCH",
-   #    "mapping": {
-   #        "Ote Service Confirm Header.Cd Service Confirmation Num": "ServiceConfirmationHeader",
-   #        "Cd Equipment" : "EquipmentCode",
-   #        "Cd Exc Service Employee": "ServiceTechnicianCode",
-   #        "Cd Material": "MaterialCode",
-   #        "Ds Material" : "MaterialDescription",
-   #        "Cd Status Header": "HeaderStatusCode",
-   #        "Ote Service Confirm Header.Dt Creation Date Timestamp": "CreationTimestamp",
-   #        "Cd Energy Type": "EnergyTypeCode",
-   #        "Cd Category": "CategoryCode",
-   #        "Cd Product Family": "ProductTypeCode",
-   #        "Cd Product Type 1": "ProductType1",
-   #        "Cd Product Type 2": "ProductType2",
-   #        "Ds Product Family": "ProductFamilyDescription",
-   #        "Cd Skill Profile": "SkillProfileCode",
-   #        "EQ_Age": "EquipmentAge",
-   #        # "Last maintenance date": "LastMaintenanceDate",
-   #    }
-   #},
-
-
-    #    "SCI": {
-    #     "table": "SCI2",
-    #     "mapping": {
-    #         "Cd Service Confirmation Num": "ServiceConfirmationHeader",
-    #         "Cd Service Confirmation Item": "ServiceConfirmationItem",
-    #         "Cd Item Type": "ItemTypeCode",
-    #         "Cd Product Id": "ItemCode",
-    #         "Ds Prod Desc Sh": "ItemDescription",
-    #         "Cd Status Item": "StatusCode",
-    #         "Position creaed at (timestamp)": "CreationTimestamp",
-    #         "Dt Start Work Date and Time": "StartWork",
-    #         "Dt End Work Date and Time": "EndWork",
-    #         "Qt Act Duration": "ActualDuration"
-    #     }
-    # },
-	
-    #"EQ": {
-    #    "table": "EQUIPMENT",
-    #    "mapping": {
-    #        "Cd Equipment": "EquipmentCode",
-    #        "Cd Product": "ProductCode",
-    #        "Cd Constr Year": "ConstructionYear",
-    #        "Cd Eq Installer": "InstallerCode",
-    #        "Cd Eq Manufacturer": "ManufacturerCode",
-    #        "Cd Eq Power": "PowerCode",
-    #         #"Cd Feuko Last Year": "FeukoLastYear",
-    #        "Dt End Warranty": "WarrantyEndDate",
-    #        "Dt Start Up": "StartUpDate",
-    #         #"Dt Start Warranty": "WarrantyStartDate",
-    #    }
-    #},
-
-	#    "PROD": {
-    #    "table": "PRODUCT",
-    #    "mapping": {
-    #        "Cd Material": "MaterialCode",
-    #        "Cd Energy Type": "EnergyTypeCode",
-    #        "Cd Product Family": "ProductFamilyCode",
-    #        "Cd Product Type 2": "ProductTypeCode",
-    #        "Cd Skill Profile": "SkillProfileCode",
-    #        "Cd Warengroup": "WarengroupCode",
-    #        "Ds Material": "MaterialDescription",
-    #        "Nr Power Max Kw": "PowerMaxKW",
-    #        "Nr Power Max Lt": "PowerMinKW",
-    #        "Nr Power Min Kw": "PowerMaxLT",
-    #        "Nr Refrigerant Fluid": "RefrigerantFluid",
-    #    }
-    #},
-
-     "Skills": {
-            "table": "SKILLS",
-            "mapping": {
-               "resourceId": "ResourceId",
-                "parentResourceId": "TeamCode",
-                "workSkill": "SkillCode",
-                "startDate": "startDate"
-            }
+    # ==========================================
+    # SERVICE CONFIRMATION HEADER
+    # ==========================================
+    "SCH": {
+        "file": "SCH.csv",
+        "table": "SCH",
+        "enabled": False,
+        "mapping": {
+            "Ote Service Confirm Header.Cd Service Confirmation Num": "ServiceConfirmationHeader",
+            "Cd Equipment": "EquipmentCode",
+            "Cd Exc Service Employee": "ServiceTechnicianCode",
+            "Cd Material": "MaterialCode",
+            "Ds Material": "MaterialDescription",
+            "Cd Status Header": "HeaderStatusCode",
+            "Ote Service Confirm Header.Dt Creation Date Timestamp": "CreationTimestamp",
+            "Cd Energy Type": "EnergyTypeCode",
+            "Cd Category": "CategoryCode",
+            "Cd Product Family": "ProductTypeCode",
+            "Cd Product Type 1": "ProductType1",
+            "Cd Product Type 2": "ProductType2",
+            "Ds Product Family": "ProductFamilyDescription",
+            "Cd Skill Profile": "SkillProfileCode",
+            "EQ_Age": "EquipmentAge"
         }
+    },
+
+    # ==========================================
+    # SERVICE CONFIRMATION ITEMS
+    # ==========================================
+    "SCI": {
+        "file": "SCI.csv",
+        "table": "SCI2",
+        "enabled": False,
+        "mapping": {
+            "Cd Service Confirmation Num": "ServiceConfirmationHeader",
+            "Cd Service Confirmation Item": "ServiceConfirmationItem",
+            "Cd Item Type": "ItemTypeCode",
+            "Cd Product Id": "ItemCode",
+            "Ds Prod Desc Sh": "ItemDescription",
+            "Cd Status Item": "StatusCode",
+            "Position creaed at (timestamp)": "CreationTimestamp",
+            "Dt Start Work Date and Time": "StartWork",
+            "Dt End Work Date and Time": "EndWork",
+            "Qt Act Duration": "ActualDuration"
+        }
+    },
+
+    # ==========================================
+    # INCOMPLETE INTERVENTIONS - E0006
+    # ==========================================
+    "SCI_E0006Codes": {
+        "file": "SCI.csv",
+        "table": "SCI_E0006Codes",
+        "enabled": True,
+        "mapping": {
+            "Cd Service Confirmation Num": "ServiceConfirmationHeaderE0006Codes",
+            "Cd Service Confirmation Item": "ServiceConfirmationItemE0006Codes",
+            "Cd Status Reason": "ReasonCode",
+            "Cd Status Reason TXT": "ReasonCodeDescription"
+        }
+    },
+
+    # ==========================================
+    # EQUIPMENT
+    # ==========================================
+    "EQ": {
+        "file": "EQ.csv",
+        "table": "EQUIPMENT",
+        "enabled": False,
+        "mapping": {
+            "Cd Equipment": "EquipmentCode",
+            "Cd Product": "ProductCode",
+            "Cd Constr Year": "ConstructionYear",
+            "Cd Eq Installer": "InstallerCode",
+            "Cd Eq Manufacturer": "ManufacturerCode",
+            "Cd Eq Power": "PowerCode",
+            "Dt End Warranty": "WarrantyEndDate",
+            "Dt Start Up": "StartUpDate"
+        }
+    },
+
+    # ==========================================
+    # PRODUCTS
+    # ==========================================
+    "PROD": {
+        "file": "PROD.csv",
+        "table": "PRODUCT",
+        "enabled": False,
+        "mapping": {
+            "Cd Material": "MaterialCode",
+            "Cd Energy Type": "EnergyTypeCode",
+            "Cd Product Family": "ProductFamilyCode",
+            "Cd Product Type 2": "ProductTypeCode",
+            "Cd Skill Profile": "SkillProfileCode",
+            "Cd Warengroup": "WarengroupCode",
+            "Ds Material": "MaterialDescription",
+            "Nr Power Max Kw": "PowerMaxKW",
+            "Nr Power Max Lt": "PowerMinKW",
+            "Nr Power Min Kw": "PowerMaxLT",
+            "Nr Refrigerant Fluid": "RefrigerantFluid"
+        }
+    },
+
+    # ==========================================
+    # TECHNICIAN SKILLS
+    # ==========================================
+    "Skills": {
+        "file": "SKILLS.csv",
+        "table": "SKILLS",
+        "enabled": False,
+        "mapping": {
+            "resourceId": "ResourceId",
+            "parentResourceId": "TeamCode",
+            "workSkill": "SkillCode",
+            "startDate": "startDate"
+        }
+    }
 }
+
 import os
 
 
@@ -118,9 +155,17 @@ base_path = r"C:\Users\bordo\OneDrive - Bologna Business School\Documenti\Projec
 
 for sheet_name, cfg in config.items():
 
+    # Salta le configurazioni disabilitate
+    if not cfg.get("enabled", True):
+        continue
+
     print(f"Elaborating {sheet_name}")
 
-    csv_file = os.path.join(base_path, f"{sheet_name}.csv")
+    # Usa il nome del file specificato nella configurazione
+    csv_file = os.path.join(
+        base_path,
+        cfg.get("file", f"{sheet_name}.csv")
+    )
 
     encodings = ["utf-8", "cp1252", "latin1"]
 
@@ -189,6 +234,23 @@ for sheet_name, cfg in config.items():
             .fillna(0)
             .astype(int)
         )
+    elif sheet_name == "SCI_E0006Codes":
+
+        key_columns = [
+            "ServiceConfirmationHeaderE0006Codes",
+            "ServiceConfirmationItemE0006Codes"
+        ]
+
+        for col in key_columns:
+            df[col] = df[col].astype("string").str.strip()
+
+        df = df.dropna(subset=key_columns)
+
+        before = len(df)
+
+        df = df.drop_duplicates(subset=key_columns)
+
+        print(f"Removed {before - len(df)} duplicate rows")
 
     elif sheet_name == "EQ":
         for col in ["WarrantyEndDate", "StartUpDate"]:
